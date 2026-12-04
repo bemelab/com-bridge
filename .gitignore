@@ -1,0 +1,4 @@
+__pycache__/
+pylib/
+settings.json
+*.log

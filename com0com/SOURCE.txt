@@ -1,0 +1,16 @@
+com0com (Null-modem emulator) - virtual port driver shipped with COM Bridge
+
+Version : 2.2.2.0 x64, signed (com0com-2.2.2.0-x64-fre-signed.zip, 2011-01-26)
+Download: https://sourceforge.net/projects/com0com/files/com0com/2.2.2.0/
+Project : https://sourceforge.net/projects/com0com/ (source code is available there)
+License : GPL (see ReadMe.txt). com0com is a separate program, redistributed unmodified.
+Driver  : com0com.sys / com0com.cat signed by Steven William Hatchett (see ReadMe1st.txt).
+setup.exe SHA-256: 64cf92e5b56f94c1ca14bbbbdcf0cb38b866241c6400e67b5e41c58daec39c12
+
+When a virtual port is requested and com0com is not installed, COM Bridge checks the
+SHA-256 above and installs this setup.exe silently (/S) with administrator rights.
+A silent install creates no port pairs; COM Bridge creates them.
+Uninstall: Control Panel > Programs > com0com, or uninstall.exe in the com0com install folder.
+
+64-bit Windows only. The signed 3.0.0.0 package does not load while Secure Boot is
+enabled (Device Manager error code 52); 2.2.2.0 does.
