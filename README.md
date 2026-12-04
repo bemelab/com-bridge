@@ -13,6 +13,10 @@ COM3 --> Bridge --+                                +--> COM22 -- Program
                   +--> COM21 -- Program B   COM4 --+  "TEMP:23.5C"
 ```
 
+![COM Bridge main window: three running bridges and live traffic](docs/images/main-window.png)
+
+*Three bridges running: COM3 is shared by two programs on COM20 and COM21; COM4 and COM6 are merged into COM22 with the tags `TEMP:` and `GPS:`. Blue is device data, red is data a program sent to the device, green is a manual send.*
+
 ## Requirements
 - Windows 10 / 11, 64-bit
 - Python 3.10 or newer (with `pythonw` and tkinter, as in the python.org installer)
@@ -26,6 +30,9 @@ COM3 --> Bridge --+                                +--> COM22 -- Program
 The main window shows a **list of bridges**. Each bridge copies one input to its own outputs. Use **Add bridge...**, **Edit...** (or double-click) and **Delete**.
 
 In the bridge dialog:
+
+![Bridge dialog: input port, tag and outputs](docs/images/bridge-dialog.png)
+
 1. **Input:** the port the device is connected to, and its baud / data bits / parity / stop bits. No other program may open this port, and a port can be the input of only one bridge.
 2. **Tag** (optional): text put in front of every line, e.g. `GPS:` (**Use port name** fills in the input port name; use `\xNN` for a byte). A tagged bridge waits for the line end (`\n`) and sends the whole line with its tag, so lines from two devices on the same output never mix. If no line end arrives within 1 s, the partial line is sent as well. Leave the tag empty to pass the data through unchanged and without delay.
 3. **Outputs:** the ports your programs will open.
